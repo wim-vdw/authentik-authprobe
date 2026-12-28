@@ -11,8 +11,6 @@ import (
 	"log"
 	"net"
 	"net/http"
-	"os/exec"
-	"runtime"
 	"strings"
 	"time"
 
@@ -97,9 +95,6 @@ func login(ctx context.Context, provider *oidc.Provider) (string, error) {
 
 	url := config.AuthCodeURL(state, oauth2.S256ChallengeOption(verifier))
 	fmt.Printf("Log in using your browser:\n%s\n\n", url)
-	if err := openBrowser(url); err != nil {
-		fmt.Println("Could not open a browser; open the URL above yourself.")
-	}
 
 	select {
 	case <-ctx.Done():
@@ -142,15 +137,4 @@ func inspect(ctx context.Context, provider *oidc.Provider, token string) error {
 
 	fmt.Printf("Token is valid until %s\n", verified.Expiry.Local().Format(time.DateTime))
 	return nil
-}
-
-func openBrowser(url string) error {
-	switch runtime.GOOS {
-	case "darwin":
-		return exec.Command("open", url).Run()
-	case "windows":
-		return exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Run()
-	default:
-		return exec.Command("xdg-open", url).Start()
-	}
 }
