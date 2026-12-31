@@ -1,4 +1,4 @@
-# authentik-authprobe
+# Authentik OIDC Login Probe
 
 Minimal Go example for testing Authentik OIDC login (PKCE) and inspecting the JWT.
 
